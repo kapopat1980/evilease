@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "EviLease: simulator, baselines and experiment code for zero-trust trust evaluation in mobile enterprise ecosystems"
+type: software
+authors:
+  - family-names: Popat
+    given-names: Kalpesh
+    orcid: "https://orcid.org/0000-0002-3818-3717"
+    affiliation: "Faculty of Computer Applications, Marwadi University, Rajkot, India"
+license: MIT
+date-released: "2026-12-16"

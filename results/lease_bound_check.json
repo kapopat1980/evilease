@@ -1,0 +1,43 @@
+{
+ "seed": 20261215,
+ "states_tested": 2384,
+ "violations": 0,
+ "G_per_level": {
+  "1": 0.1838681186216737,
+  "2": 0.10415455501193475,
+  "3": 0.06930639738946666,
+  "4": 0.048796381382995135
+ },
+ "level1": {
+  "n": 1382,
+  "share_safe_lease_reaches_cap": 0.0,
+  "share_true_lease_reaches_cap": 0.7141823444283647,
+  "mean_min(safe,L)_over_min(first_crossing,L)": 0.027686726319206975,
+  "mean_safe_min": 0.6775490534754773,
+  "mean_bisect_lease_min": 25.087537310057886
+ },
+ "level2": {
+  "n": 713,
+  "share_safe_lease_reaches_cap": 0.0,
+  "share_true_lease_reaches_cap": 0.5694249649368864,
+  "mean_min(safe,L)_over_min(first_crossing,L)": 0.06382250870705806,
+  "mean_safe_min": 0.7393253840568776,
+  "mean_bisect_lease_min": 11.591906447230015
+ },
+ "level3": {
+  "n": 230,
+  "share_safe_lease_reaches_cap": 0.0,
+  "share_true_lease_reaches_cap": 0.5608695652173913,
+  "mean_min(safe,L)_over_min(first_crossing,L)": 0.19204329619250626,
+  "mean_safe_min": 0.8205596598238951,
+  "mean_bisect_lease_min": 3.790591032608696
+ },
+ "level4": {
+  "n": 59,
+  "share_safe_lease_reaches_cap": 0.4406779661016949,
+  "share_true_lease_reaches_cap": 0.8305084745762712,
+  "mean_min(safe,L)_over_min(first_crossing,L)": 0.6837400095223767,
+  "mean_safe_min": 0.6659653971921685,
+  "mean_bisect_lease_min": 0.9051906779661016
+ }
+}

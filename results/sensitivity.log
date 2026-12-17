@@ -1,0 +1,34 @@
+EviLease v1 base -0.012 {'DR': 0.645, 'FPR': 0.047, 'F1': 0.736, 'msgs': 1.021}
+EviLease v1 weight P x0.7 -0.005 {'DR': 0.655, 'FPR': 0.047, 'F1': 0.742, 'msgs': 1.043}
+EviLease v1 weight P x1.3 -0.018 {'DR': 0.635, 'FPR': 0.047, 'F1': 0.728, 'msgs': 1.002}
+EviLease v1 weight B x0.7 -0.011 {'DR': 0.635, 'FPR': 0.047, 'F1': 0.728, 'msgs': 0.984}
+EviLease v1 weight B x1.3 -0.013 {'DR': 0.65, 'FPR': 0.047, 'F1': 0.739, 'msgs': 1.052}
+EviLease v1 weight N x0.7 -0.004 {'DR': 0.65, 'FPR': 0.048, 'F1': 0.738, 'msgs': 1.033}
+EviLease v1 weight N x1.3 -0.018 {'DR': 0.643, 'FPR': 0.048, 'F1': 0.733, 'msgs': 1.013}
+EviLease v1 weight A x0.7 -0.027 {'DR': 0.635, 'FPR': 0.047, 'F1': 0.728, 'msgs': 1.024}
+EviLease v1 weight A x1.3 0.001 {'DR': 0.65, 'FPR': 0.048, 'F1': 0.738, 'msgs': 1.02}
+EviLease v1 half-life P x0.5 -0.019 {'DR': 0.647, 'FPR': 0.047, 'F1': 0.738, 'msgs': 1.022}
+EviLease v1 half-life P x2.0 -0.009 {'DR': 0.644, 'FPR': 0.047, 'F1': 0.735, 'msgs': 1.019}
+EviLease v1 half-life B x0.5 -0.032 {'DR': 0.652, 'FPR': 0.048, 'F1': 0.739, 'msgs': 1.047}
+EviLease v1 half-life B x2.0 0.002 {'DR': 0.628, 'FPR': 0.047, 'F1': 0.723, 'msgs': 0.979}
+EviLease v1 half-life N x0.5 -0.018 {'DR': 0.647, 'FPR': 0.047, 'F1': 0.737, 'msgs': 1.023}
+EviLease v1 half-life N x2.0 -0.007 {'DR': 0.641, 'FPR': 0.047, 'F1': 0.733, 'msgs': 1.018}
+EviLease v1 half-life A x0.5 -0.012 {'DR': 0.658, 'FPR': 0.047, 'F1': 0.745, 'msgs': 1.045}
+EviLease v1 half-life A x2.0 -0.012 {'DR': 0.637, 'FPR': 0.047, 'F1': 0.729, 'msgs': 1.012}
+EviLease-2 (tuned) base -0.003 {'DR': 0.734, 'FPR': 0.044, 'F1': 0.8, 'msgs': 1.362}
+EviLease-2 (tuned) weight P x0.7 -0.013 {'DR': 0.733, 'FPR': 0.045, 'F1': 0.799, 'msgs': 1.369}
+EviLease-2 (tuned) weight P x1.3 0.005 {'DR': 0.733, 'FPR': 0.043, 'F1': 0.8, 'msgs': 1.356}
+EviLease-2 (tuned) weight B x0.7 0.005 {'DR': 0.734, 'FPR': 0.046, 'F1': 0.798, 'msgs': 1.306}
+EviLease-2 (tuned) weight B x1.3 -0.01 {'DR': 0.733, 'FPR': 0.045, 'F1': 0.799, 'msgs': 1.398}
+EviLease-2 (tuned) weight N x0.7 0.007 {'DR': 0.734, 'FPR': 0.045, 'F1': 0.799, 'msgs': 1.388}
+EviLease-2 (tuned) weight N x1.3 -0.013 {'DR': 0.734, 'FPR': 0.046, 'F1': 0.797, 'msgs': 1.339}
+EviLease-2 (tuned) weight A x0.7 -0.012 {'DR': 0.734, 'FPR': 0.045, 'F1': 0.799, 'msgs': 1.377}
+EviLease-2 (tuned) weight A x1.3 0.005 {'DR': 0.735, 'FPR': 0.044, 'F1': 0.801, 'msgs': 1.351}
+EviLease-2 (tuned) half-life P x0.5 -0.009 {'DR': 0.735, 'FPR': 0.046, 'F1': 0.799, 'msgs': 1.357}
+EviLease-2 (tuned) half-life P x2.0 -0.001 {'DR': 0.733, 'FPR': 0.043, 'F1': 0.8, 'msgs': 1.363}
+EviLease-2 (tuned) half-life B x0.5 -0.023 {'DR': 0.739, 'FPR': 0.045, 'F1': 0.802, 'msgs': 1.416}
+EviLease-2 (tuned) half-life B x2.0 0.023 {'DR': 0.73, 'FPR': 0.044, 'F1': 0.798, 'msgs': 1.267}
+EviLease-2 (tuned) half-life N x0.5 -0.01 {'DR': 0.736, 'FPR': 0.042, 'F1': 0.803, 'msgs': 1.379}
+EviLease-2 (tuned) half-life N x2.0 0.006 {'DR': 0.732, 'FPR': 0.044, 'F1': 0.798, 'msgs': 1.363}
+EviLease-2 (tuned) half-life A x0.5 -0.005 {'DR': 0.738, 'FPR': 0.044, 'F1': 0.802, 'msgs': 1.371}
+EviLease-2 (tuned) half-life A x2.0 -0.002 {'DR': 0.733, 'FPR': 0.044, 'F1': 0.8, 'msgs': 1.362}

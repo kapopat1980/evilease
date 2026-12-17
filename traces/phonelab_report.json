@@ -1,0 +1,16 @@
+{
+ "devices_with_connectivity_events": 274,
+ "spells_dropped_over_max": 11034,
+ "max_spell_min": 360.0,
+ "n_normal": 200000,
+ "n_unfamiliar": 200000,
+ "n_spells_on": 200000,
+ "n_spells_off": 200000,
+ "mean_normal": 0.69319745,
+ "mean_unfamiliar": 0.1679928,
+ "mean_spells_on": 8.048340929228505,
+ "mean_spells_off": 4.431156443793515,
+ "median_spells_on_min": 0.7761666655540467,
+ "median_spells_off_min": 0.03943386673927307,
+ "prob_normal_above_unfamiliar": 0.99665925
+}

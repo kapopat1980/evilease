@@ -1,0 +1,7 @@
+EviLease-2 (tuned) {'DR': 0.623, 'FPR': 0.044, 'F1': 0.724, 'msgs': 0.985, 'friction': 7.616, 'exposure': 16.908, 'DR_app': 0.241}
+EviLease v1 {'DR': 0.597, 'FPR': 0.049, 'F1': 0.699, 'msgs': 0.917, 'friction': 8.722, 'exposure': 16.215, 'DR_app': 0.221}
+B2 default {'DR': 0.659, 'FPR': 0.04, 'F1': 0.754, 'msgs': 1.581, 'friction': 14.679, 'exposure': 14.969, 'DR_app': 0.347}
+B3 default {'DR': 0.57, 'FPR': 0.042, 'F1': 0.685, 'msgs': 1.786, 'friction': 25.204, 'exposure': 19.023, 'DR_app': 0.302}
+B2 tuned {'DR': 0.673, 'FPR': 0.043, 'F1': 0.761, 'msgs': 1.62, 'friction': 18.546, 'exposure': 14.437, 'DR_app': 0.379}
+B3 tuned {'DR': 0.59, 'FPR': 0.042, 'F1': 0.7, 'msgs': 1.763, 'friction': 23.865, 'exposure': 18.251, 'DR_app': 0.308}
+B4 default {'DR': 0.285, 'FPR': 0.284, 'F1': 0.296, 'msgs': 1.392, 'friction': 0.0, 'exposure': 27.214, 'DR_app': 0.276}
