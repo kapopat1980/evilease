@@ -52,3 +52,6 @@ Results (Sections 7.13/7.14): `run_v6.sh` runs both pre-registered studies (A: r
 
 ## Licence and data
 Code: MIT (see LICENSE). `traces/*.npz` hold derived score pools from public datasets (HMOG, KeyRecs, MH-100K, PhoneLab Wi-Fi); the raw data are not redistributed and remain under their original licences and terms.
+
+## Android pilot (Section 7.16 of the paper)
+`pilot/server/pilot_server.py` (policy server, 7 tests), `pilot/android/` (Kotlin app; build with Android Studio or the GitHub Actions workflow), `pilot/results/pilot_results.json` (measured on a Samsung Galaxy A52s, Android 14). See `pilot/PILOT_STEPS.md`. The first battery run in the JSON (`battery_A_lease_first_run_confounded`) is not comparable with run B and is not used in the paper.
