@@ -1,0 +1,214 @@
+{
+ "device": {
+  "model": "SM-A528B",
+  "manufacturer": "samsung",
+  "android": "14",
+  "sdk": 34,
+  "security_patch": "2025-09-01",
+  "strongbox_feature": false,
+  "key_inside_secure_hardware": true,
+  "key_security_level": 1
+ },
+ "latency": {
+  "enrol_keygen_with_attestation": {
+   "n": 20,
+   "median_ms": 37.219896,
+   "p95_ms": 64.116927,
+   "mean_ms": 38.55003645
+  },
+  "enrol_total_incl_server": {
+   "n": 20,
+   "median_ms": 71.729896,
+   "p95_ms": 108.251197,
+   "mean_ms": 72.7151015
+  },
+  "attestation_level": 1,
+  "keymaster_level": 1,
+  "root_sha256": "1ef1a04b8ba58ab94589ac498c8982a783f24ea7307e0159a0c3a73b377d87cc",
+  "root_pinned": true,
+  "root_pinned_note": "server had no pin list, so this flag is true for any root and is not evidence of verification",
+  "local_lease_check": {
+   "n": 2000,
+   "median_ms": 0.274062,
+   "p95_ms": 0.328125,
+   "mean_ms": 0.280363505
+  },
+  "local_check_result": "ok",
+  "pop_sign_hw_key": {
+   "n": 300,
+   "median_ms": 11.624636,
+   "p95_ms": 20.2575,
+   "mean_ms": 12.54441247
+  },
+  "server_use_roundtrip": {
+   "n": 200,
+   "median_ms": 43.886197,
+   "p95_ms": 117.124375,
+   "mean_ms": 52.83884244
+  },
+  "server_use_processing": {
+   "n": 200,
+   "median_ms": 0.867,
+   "p95_ms": 1.714,
+   "mean_ms": 0.983985
+  },
+  "renew_roundtrip": {
+   "n": 100,
+   "median_ms": 72.388437,
+   "p95_ms": 292.41052,
+   "mean_ms": 98.58596031
+  },
+  "token_bytes": 167,
+  "earlier_run_screenshot_medians_ms": {
+   "local_check": 0.2,
+   "pop_sign": 8.47,
+   "server_use": 41.9,
+   "renew": 70.5
+  }
+ },
+ "tamper_replay": [
+  {
+   "test": "local_check_valid_lease",
+   "expected": "ok",
+   "got": "ok",
+   "pass": true
+  },
+  {
+   "test": "local_check_modified_lease",
+   "expected": "bad signature",
+   "got": "bad signature",
+   "pass": true
+  },
+  {
+   "test": "server_modified_lease",
+   "expected": "false",
+   "got": "false",
+   "pass": true
+  },
+  {
+   "test": "server_first_use",
+   "expected": "true",
+   "got": "true",
+   "pass": true
+  },
+  {
+   "test": "server_replayed_nonce",
+   "expected": "false",
+   "got": "false",
+   "pass": true
+  },
+  {
+   "test": "server_forged_pop_signature",
+   "expected": "false",
+   "got": "false",
+   "pass": true
+  }
+ ],
+ "offline_from_screenshots": {
+  "run_12_54": [
+   [
+    "4.6",
+    "ok"
+   ],
+   [
+    "18.6",
+    "ok"
+   ],
+   [
+    "28.1",
+    "ok"
+   ],
+   [
+    "39.0",
+    "ok"
+   ],
+   [
+    "50.4",
+    "ok"
+   ],
+   [
+    "58.9",
+    "ok"
+   ],
+   [
+    "67.9",
+    "expired"
+   ],
+   [
+    "78.7",
+    "expired"
+   ],
+   [
+    "78.8",
+    "expired"
+   ]
+  ],
+  "run_13_38": [
+   [
+    "10.2",
+    "ok"
+   ],
+   [
+    "21.5",
+    "ok"
+   ],
+   [
+    "29.4",
+    "ok"
+   ],
+   [
+    "36.2",
+    "ok"
+   ],
+   [
+    "42.2",
+    "ok"
+   ],
+   [
+    "49.4",
+    "ok"
+   ]
+  ],
+  "airplane_mode": "on for the 12:54 run; clock test (date changed by one day twice) performed by the operator at 13:38, date change not visible in the log"
+ },
+ "battery_B_server": {
+  "minutes": 60,
+  "decisions": 1729,
+  "server_messages": 1762,
+  "allowed": 1729,
+  "pct_start": 67,
+  "pct_end": 56,
+  "charge_uah_start": 3024000,
+  "charge_uah_end": 2547000,
+  "charge_used_uah": 477000,
+  "decision_interval_s": 2,
+  "conditions": "home Wi-Fi, Do not disturb on, brightness about 50%, 19:36-20:36 on 2026-12-17"
+ },
+ "battery_A_lease_first_run_confounded": {
+  "minutes": 60,
+  "decisions": 1783,
+  "server_messages": 22,
+  "allowed": 1783,
+  "pct_start": 67,
+  "pct_end": 49,
+  "charge_uah_start": 3019500,
+  "charge_uah_end": 2241000,
+  "charge_used_uah": 778500,
+  "decision_interval_s": 2,
+  "note": "one answered call (~90 s) and five declined calls during the run",
+  "conditions": "phone-hotspot network (phone shared its connection to the laptop), calls during the run, 13:51-14:51 on 2026-12-17; NOT comparable with run B"
+ },
+ "battery_A2_lease": {
+  "minutes": 60,
+  "decisions": 1782,
+  "server_messages": 22,
+  "allowed": 1782,
+  "pct_start": 66,
+  "pct_end": 56,
+  "charge_uah_start": 3001500,
+  "charge_uah_end": 2524500,
+  "charge_used_uah": 477000,
+  "decision_interval_s": 2,
+  "conditions": "home Wi-Fi, Do not disturb, brightness about 50%, 18:53-19:53 on 2026-12-18; an earlier 5b started by mistake was aborted after ~7 min and discarded"
+ }
+}
