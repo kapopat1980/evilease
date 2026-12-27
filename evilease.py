@@ -21,6 +21,7 @@ class Config:
     surprise_gain: float = 0.0          # v2: extra negative mass for readings below the current source trust
     forget_gain: float = 0.0            # v3: surprising LOW reading forgets positive evidence, r <- r*exp(-g*u), u = trust - reading
     recover_gain: float = 0.0           # v3: surprising HIGH reading forgets negative evidence, s <- s*exp(-c*u), u = reading - trust
+    trig_mass: float = 1.0              # v10: evidence mass of an event-triggered posture reading (1 = same as a scheduled one)
     lease_fixed: float = 0.0            # >0: fixed lease length in minutes instead of the margin-derived one (control)
     absolution: float = 0.5             # share of negative B evidence kept after strong step-up
     # ablation switches
@@ -29,6 +30,7 @@ class Config:
     geometric: bool = True
     adaptive_factor: bool = True
     leases: bool = True
+    lease_recheck: bool = True          # False: bearer-token semantics, a valid token is honoured without re-evaluating trust until it expires
     sensitivity_aware: bool = True
 
 
@@ -69,6 +71,9 @@ class EviLease:
             else:
                 s *= math.exp(-self.c.recover_gain * (-u))
         self.r[i], self.s[i], self.t[i] = r + mass * x, s + mass * (1 - x) * neg, now
+
+    def observe_trigger(self, i, x, now):
+        self.observe(i, x, now, self.c.trig_mass)
 
     # ---- trust ----
     def source_trust(self, i, now):
@@ -129,7 +134,7 @@ class EviLease:
         """step_up(factor)->bool. Returns (granted, factor_used, server_messages)."""
         k = level - 1
         th = self.threshold(level)
-        if self.c.leases and now < self.lease[k] and self.trust(now) >= th:
+        if self.c.leases and now < self.lease[k] and (not self.c.lease_recheck or self.trust(now) >= th):
             return True, None, 0
         if self.trust(now) >= th:
             self.lease[k] = now + self.lease_time(level, now)

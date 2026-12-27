@@ -80,6 +80,14 @@ def make_handler(S):
             att_lvl, km_lvl, ch = parse_key_description(chain[0].extensions.get_extension_for_oid(ATT_OID).value.value)
             if b64(ch) != c: return {"error": "attestation challenge mismatch"}
             root_fp = hashlib.sha256(chain[-1].public_bytes(serialization.Encoding.DER)).hexdigest()
+            dump = [{"pos": i, "subject": c_.subject.rfc4514_string(), "issuer": c_.issuer.rfc4514_string(), "serial": hex(c_.serial_number),
+                     "not_before": str(c_.not_valid_before_utc.date()), "not_after": str(c_.not_valid_after_utc.date()),
+                     "sha256": hashlib.sha256(c_.public_bytes(serialization.Encoding.DER)).hexdigest()} for i, c_ in enumerate(chain)]
+            try: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "chain_dump.json"), "w").write(json.dumps(dump, indent=1))
+            except Exception: pass
+            try: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "chain.pem"), "w").write("".join(c_.public_bytes(serialization.Encoding.PEM).decode() for c_ in chain))
+            except Exception: pass
+            print("attestation chain:", *[f"[{d['pos']}] {d['subject'][:60]} <- {d['issuer'][:60]} {d['sha256'][:16]}" for d in dump], sep="\n  ")
             pinned = bool(S.pins) and root_fp in S.pins      # True only if a pin list was supplied and the root is in it
             pub = chain[0].public_key().public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
             dev = hashlib.sha256(pub).hexdigest()[:16]; S.devices[dev] = pub

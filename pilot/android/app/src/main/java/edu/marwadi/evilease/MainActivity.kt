@@ -74,6 +74,9 @@ class MainActivity : Activity() {
         col.addView(minutesBox)
         btn("5a. Battery run A: lease, local decisions") { task("battery-A") { battery("A_lease") } }
         btn("5b. Battery run B: server on every decision") { task("battery-B") { battery("B_server") } }
+        btn("6a. Screen-off run A: lease, local decisions") { screenOffStart("A_lease_screenoff") }
+        btn("6b. Screen-off run B: server on every decision") { screenOffStart("B_server_screenoff") }
+        btn("6c. Screen-off run C: lease, sign only sensitive requests (30%)") { screenOffStart("C_lease_light_screenoff") }
         btn("Forget pinned server key") { getSharedPreferences("p", MODE_PRIVATE).edit().remove("srvpub").apply(); srvKey = null; log("pinned key cleared") }
         btn("Copy results JSON") { copyResults() }
         btn("Share results JSON") { shareResults() }
@@ -248,24 +251,46 @@ class MainActivity : Activity() {
         offline.put(JSONObject().put("event", "check").put("wall", wall()).put("age_s", age).put("result", r)); results.put("offline", offline)
     }
     private fun wall() = SimpleDateFormat("HH:mm:ss", Locale.US).format(Date())
+    private var wake: android.os.PowerManager.WakeLock? = null
+    private var wifi: android.net.wifi.WifiManager.WifiLock? = null
+    private fun screenOffStart(mode: String) {
+        if (Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf("android.permission.POST_NOTIFICATIONS"), 1)
+        log("Screen-off run $mode: after the log says 'battery run ... start', press the POWER button to turn the screen off and leave the phone untouched.")
+        task("battery-$mode") { battery(mode) }
+    }
     private fun battery(mode: String) {
+        val screenOff = mode.endsWith("_screenoff")
+        if (screenOff) {
+            startForegroundService(Intent(this, KeepAliveService::class.java))
+            val pm = getSystemService(POWER_SERVICE) as android.os.PowerManager
+            wake = pm.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "evilease:run").also { it.acquire(4 * 60 * 60 * 1000L) }
+            @Suppress("DEPRECATION")
+            wifi = (applicationContext.getSystemService(WIFI_SERVICE) as android.net.wifi.WifiManager).createWifiLock(android.net.wifi.WifiManager.WIFI_MODE_FULL_HIGH_PERF, "evilease:wifi").also { it.acquire() }
+        }
+        try { batteryRun(mode, screenOff) } finally {
+            if (screenOff) { wake?.release(); wifi?.release(); stopService(Intent(this, KeepAliveService::class.java)) }
+        }
+    }
+    private fun batteryRun(mode: String, screenOff: Boolean) {
         val minutes = minutesBox.text.toString().toIntOrNull() ?: 60
         val bm = getSystemService(BATTERY_SERVICE) as BatteryManager
-        runOnUiThread { window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
+        if (!screenOff) runOnUiThread { window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
         renew(3)
         val cc0 = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER); val p0 = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
         val end = SystemClock.elapsedRealtime() + minutes * 60_000L
-        var decisions = 0; var msgs = 0; var allow = 0; var i = 0
+        var decisions = 0; var msgs = 0; var allow = 0; var i = 0; var signs = 0
+        val wallStart = wall()
         log("battery run $mode for $minutes min: keep the phone unplugged, same brightness, Wi-Fi on. Start ${p0}% / ${cc0} uAh")
         while (SystemClock.elapsedRealtime() < end) {
             val nn = "bat$mode${System.currentTimeMillis()}-${i++}"
-            if (mode == "A_lease") {
+            if (mode.startsWith("A_lease") || mode.startsWith("C_lease")) {
                 var c = checkLocal(leaseRaw, leaseSig, leaseRecv)
                 if (c != "ok") { renew(3); msgs += 2; c = checkLocal(leaseRaw, leaseSig, leaseRecv) }
-                pop(leaseRaw!! + nn.toByteArray()); if (c == "ok") allow++
+                if (!mode.startsWith("C_") || decisions % 10 < 3) { pop(leaseRaw!! + nn.toByteArray()); signs++ }
+                if (c == "ok") allow++
             } else {
-                var r = useServer(nn); msgs += 1
-                if (r.optString("reason") == "lease expired") { renew(3); msgs += 2; r = useServer(nn + "r"); msgs += 1 }
+                var r = useServer(nn); msgs += 1; signs++
+                if (r.optString("reason") == "lease expired") { renew(3); msgs += 2; r = useServer(nn + "r"); msgs += 1; signs++ }
                 if (r.optBoolean("allow")) allow++
             }
             decisions++
@@ -274,7 +299,8 @@ class MainActivity : Activity() {
         val cc1 = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER); val p1 = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
         runOnUiThread { window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
         val o = JSONObject().put("minutes", minutes).put("decisions", decisions).put("server_messages", msgs).put("allowed", allow)
-            .put("pct_start", p0).put("pct_end", p1).put("charge_uah_start", cc0).put("charge_uah_end", cc1).put("charge_used_uah", cc0 - cc1).put("decision_interval_s", 2)
+            .put("pct_start", p0).put("pct_end", p1).put("charge_uah_start", cc0).put("charge_uah_end", cc1).put("charge_used_uah", cc0 - cc1).put("decision_interval_s", 2).put("screen_off", screenOff)
+            .put("wall_start", wallStart).put("pop_signatures", signs)
         results.put("battery_$mode", o); log(o.toString())
     }
     private fun copyResults() {

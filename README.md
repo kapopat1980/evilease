@@ -53,5 +53,16 @@ Results (Sections 7.13/7.14): `run_v6.sh` runs both pre-registered studies (A: r
 ## Licence and data
 Code: MIT (see LICENSE). `traces/*.npz` hold derived score pools from public datasets (HMOG, KeyRecs, MH-100K, PhoneLab Wi-Fi); the raw data are not redistributed and remain under their original licences and terms.
 
-## Android pilot (Section 7.16 of the paper)
-`pilot/server/pilot_server.py` (policy server, 7 tests), `pilot/android/` (Kotlin app; build with Android Studio or the GitHub Actions workflow), `pilot/results/pilot_results.json` (measured on a Samsung Galaxy A52s, Android 14). See `pilot/PILOT_STEPS.md`. The first battery run in the JSON (`battery_A_lease_first_run_confounded`) is not comparable with run B and is not used in the paper.
+## Bearer-token comparison (Section 7.17)
+`token_baseline.py` (seeds 24000-24029), `PREREGISTRATION_v8_token.md`, `results/token_baseline.json`. `evilease.py` gained `lease_recheck` (False = bearer-token semantics).
+Second device: OPPO A78 5G (Android 15) results are in `pilot/results/pilot_results.json` under `device2_oppo`. Attestation tools: `pilot/server/check_root.py`, `compare_root.py`. Screen-off runs (Samsung, office Wi-Fi, one run per mode): `pilot/results/screenoff_A_lease.json` (lease, 198,000 uAh) and `screenoff_B_server.json` (server, 184,500 uAh), also merged into `pilot_results.json` as `battery_screenoff_*`. The lease run used about 7% MORE charge than the server run; with one run each this is not a reliable difference, and the pilot supports no energy claim. Steps: `pilot/STEPS_screen_off.md`. The device id shown by the server changes at every Connect because the app makes a fresh attested key each time.
+
+
+## v9 short-token study
+`token_short.py` (pre-registration `PREREGISTRATION_v9_short_tokens.md`, seeds 25000-25029) compares bearer tokens of 0.5, 2 and 5 min and a fixed 2-min lease with the margin-derived lease. Result in `results/token_short.json`: detection is the same within 0.008 at all lifetimes, the lease uses 10 to 35% fewer messages.
+
+## v10 posture-trigger study
+`posture_trigger.py` (pre-registration `PREREGISTRATION_v10_posture_trigger.md`, dev seeds 26000-26009, evaluation seeds 27000-27029) adds an event-triggered posture scan to the compromised-app scenario (`World.trigger_p`, `Config.trig_mass`). Result in `results/posture_trigger.json`: the compromised-app detection of EviLease-3 rises from 0.428 to 0.525 (B3: 0.753 to 0.794), the overall F1 gap to B3 stays at about 0.03. Setting trigger_p = 0 leaves all earlier worlds unchanged.
+
+## Repeated screen-off energy runs (done, home Wi-Fi, two runs per mode)
+Charge used in uAh: A lease (sign every decision) 63,000 and 166,500; B server 238,500 and 171,000; C lease signing only sensitive decisions 31,500 and 40,500. Run-to-run spread is large, no pairwise difference is significant with two runs per mode, and the cause of C's low use is untested (see paper Section 7.16). The earlier office pair (198,000 / 184,500) was affected by its network and is kept only as `battery_screenoff_office_trial` in `pilot/results/pilot_results.json`. Run files: `pilot/results/home_*_run*.json`; summary: `python pilot/analyze_energy.py "pilot/results/home_*_run*.json"`; steps: `pilot/STEPS_energy_repeats.md`. The app with mode 6c compiled and ran on a Samsung Galaxy A52s.

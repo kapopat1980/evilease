@@ -21,6 +21,8 @@ class World:
     mean_online: float = 20.0     # minutes
     mean_offline: float = 8.0
     separation: float = 1.0       # 1 = nominal behaviour-classifier quality
+    trigger_p: float = 0.0        # v10: probability that installing the malicious app fires an extra posture scan (0 = off, worlds unchanged)
+    trigger_delay: float = 0.5    # minutes between the takeover and the triggered scan
 
 
 def beta(rng, a, b):
@@ -155,6 +157,11 @@ def session(rng, scen, w):
             if src == "B" or is_online(now):
                 ev.append((now, 0, src, fn(now), False, True, 0.0))
             now += period
+    if w.trigger_p > 0 and scen == "app":      # v10: event-triggered posture scan, seen by every policy; own generator so other draws are unchanged
+        trng = np.random.default_rng(int(takeover * 1e9) % (2 ** 32) + 17)
+        t_trig = takeover + w.trigger_delay
+        if trng.random() < w.trigger_p and t_trig < dur and is_online(t_trig):
+            ev.append((t_trig, 0, "P", posture_draw(trng, "app"), False, True, 1.0))
     now = float(rng.exponential(1.0))
     while now < dur:
         bad = under(now)
@@ -191,7 +198,10 @@ def evaluate(method, world):
         detected, attacked = False, False
         for now, kind, a, b, bad, online, rtt in ev:
             if kind == 0:
-                method.observe(a, b, now)
+                if rtt > 0.5 and hasattr(method, "observe_trigger"):
+                    method.observe_trigger(a, b, now)
+                else:
+                    method.observe(a, b, now)
                 continue
             level, u, used = a, b, []
             actor = scen if bad else "legit"

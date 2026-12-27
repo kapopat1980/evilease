@@ -210,5 +210,251 @@
   "charge_used_uah": 477000,
   "decision_interval_s": 2,
   "conditions": "home Wi-Fi, Do not disturb, brightness about 50%, 18:53-19:53 on 2026-12-18; an earlier 5b started by mistake was aborted after ~7 min and discarded"
+ },
+ "attestation_chain_check": {
+  "date": "2026-12-22",
+  "chain": [
+   "leaf: Android Keystore Key",
+   "TEE intermediate",
+   "TEE intermediate",
+   "root: serial f92009e853b6b045 (self-signed), valid 2019-11-22 to 2034-11-18"
+  ],
+  "phone_root_sha256_prefix": "1ef1a04b8ba58ab9",
+  "phone_root_spki_sha256_prefix": "feb2ea7551ee316e",
+  "google_published_root_with_same_public_key": {
+   "sha256_prefix": "cedb1cb6dc896ae5",
+   "spki_sha256_prefix": "feb2ea7551ee316e",
+   "valid": "2022-03-20 to 2042-03-15"
+  },
+  "conclusion": "the phone's root certificate carries the same public key as the first root published at android.googleapis.com/attestation/root (a different, earlier certificate of that key); the chain signatures were verified link by link by the server; Google's later roots (Key Attestation CA1, PQC Key Attestation CA1) have different keys and were not involved",
+  "not_checked": "revocation status, certificate extensions (attestation security level checked from KeyDescription only), challenge freshness beyond one-time use"
+ },
+ "device2_oppo": {
+  "device": {
+   "model": "CPH2495",
+   "manufacturer": "OPPO",
+   "android": "15",
+   "sdk": 35,
+   "security_patch": "2026-10-01",
+   "strongbox_feature": false,
+   "key_inside_secure_hardware": true,
+   "key_security_level": 1
+  },
+  "date": "2026-12-22",
+  "network": "phone hotspot (laptop connected to it)",
+  "latency": {
+   "enrol_keygen_with_attestation": {
+    "n": 20,
+    "median_ms": 65.544308,
+    "p95_ms": 956.869923,
+    "mean_ms": 113.93750005
+   },
+   "enrol_total_incl_server": {
+    "n": 20,
+    "median_ms": 162.360923,
+    "p95_ms": 1169.322539,
+    "mean_ms": 238.4177654
+   },
+   "attestation_level": 1,
+   "keymaster_level": 1,
+   "root_sha256": "1ef1a04b8ba58ab94589ac498c8982a783f24ea7307e0159a0c3a73b377d87cc",
+   "root_pinned": false,
+   "local_lease_check": {
+    "n": 2000,
+    "median_ms": 0.432923,
+    "p95_ms": 0.504,
+    "mean_ms": 0.44546314349999927
+   },
+   "pop_sign_hw_key": {
+    "n": 300,
+    "median_ms": 6.290077,
+    "p95_ms": 10.956615,
+    "mean_ms": 6.973373093333333
+   },
+   "server_use_roundtrip": {
+    "n": 200,
+    "median_ms": 50.441923,
+    "p95_ms": 70.453923,
+    "mean_ms": 50.195031165
+   },
+   "server_use_processing": {
+    "n": 200,
+    "median_ms": 1.44,
+    "p95_ms": 2.977,
+    "mean_ms": 1.5988449999999998
+   },
+   "renew_roundtrip": {
+    "n": 100,
+    "median_ms": 82.51023,
+    "p95_ms": 124.583385,
+    "mean_ms": 85.38105157
+   },
+   "token_bytes": 168
+  },
+  "tamper_replay_all_pass": true,
+  "offline": [
+   [
+    19.308,
+    "ok"
+   ],
+   [
+    29.002,
+    "ok"
+   ],
+   [
+    38.987,
+    "ok"
+   ],
+   [
+    49.585,
+    "ok"
+   ],
+   [
+    59.475,
+    "ok"
+   ],
+   [
+    68.922,
+    "expired"
+   ],
+   [
+    79.635,
+    "expired"
+   ]
+  ]
+ },
+ "battery_screenoff_home": {
+  "A_lease": [
+   {
+    "minutes": 60,
+    "decisions": 1769,
+    "server_messages": 22,
+    "allowed": 1769,
+    "pct_start": 70,
+    "pct_end": 69,
+    "charge_uah_start": 3181500,
+    "charge_uah_end": 3118500,
+    "charge_used_uah": 63000,
+    "decision_interval_s": 2,
+    "screen_off": true,
+    "wall_start": "10:41:18",
+    "pop_signatures": 1769,
+    "file": "home_A_run1.json"
+   },
+   {
+    "minutes": 60,
+    "decisions": 1769,
+    "server_messages": 22,
+    "allowed": 1769,
+    "pct_start": 75,
+    "pct_end": 71,
+    "charge_uah_start": 3402000,
+    "charge_uah_end": 3235500,
+    "charge_used_uah": 166500,
+    "decision_interval_s": 2,
+    "screen_off": true,
+    "wall_start": "10:44:40",
+    "pop_signatures": 1769,
+    "file": "home_A_run2.json"
+   }
+  ],
+  "B_server": [
+   {
+    "minutes": 60,
+    "decisions": 1613,
+    "server_messages": 1646,
+    "allowed": 1613,
+    "pct_start": 77,
+    "pct_end": 72,
+    "charge_uah_start": 3478500,
+    "charge_uah_end": 3240000,
+    "charge_used_uah": 238500,
+    "decision_interval_s": 2,
+    "screen_off": true,
+    "wall_start": "09:32:52",
+    "pop_signatures": 1624,
+    "file": "home_B_run1.json"
+   },
+   {
+    "minutes": 60,
+    "decisions": 1736,
+    "server_messages": 1769,
+    "allowed": 1736,
+    "pct_start": 76,
+    "pct_end": 72,
+    "charge_uah_start": 3424500,
+    "charge_uah_end": 3253500,
+    "charge_used_uah": 171000,
+    "decision_interval_s": 2,
+    "screen_off": true,
+    "wall_start": "09:34:44",
+    "pop_signatures": 1747,
+    "file": "home_B_run2.json"
+   }
+  ],
+  "C_lease_light": [
+   {
+    "minutes": 60,
+    "decisions": 1788,
+    "server_messages": 22,
+    "allowed": 1788,
+    "pct_start": 78,
+    "pct_end": 77,
+    "charge_uah_start": 3528000,
+    "charge_uah_end": 3496500,
+    "charge_used_uah": 31500,
+    "decision_interval_s": 2,
+    "screen_off": true,
+    "wall_start": "08:30:01",
+    "pop_signatures": 537,
+    "file": "home_C_run1.json"
+   },
+   {
+    "minutes": 60,
+    "decisions": 1787,
+    "server_messages": 22,
+    "allowed": 1787,
+    "pct_start": 77,
+    "pct_end": 77,
+    "charge_uah_start": 3510000,
+    "charge_uah_end": 3469500,
+    "charge_used_uah": 40500,
+    "decision_interval_s": 2,
+    "screen_off": true,
+    "wall_start": "09:39:02",
+    "pop_signatures": 537,
+    "file": "home_C_run2.json"
+   }
+  ]
+ },
+ "battery_screenoff_office_trial": {
+  "A_lease": {
+   "minutes": 60,
+   "decisions": 1770,
+   "server_messages": 22,
+   "allowed": 1770,
+   "pct_start": 74,
+   "pct_end": 69,
+   "charge_uah_start": 3330000,
+   "charge_uah_end": 3132000,
+   "charge_used_uah": 198000,
+   "decision_interval_s": 2,
+   "screen_off": true,
+   "operator_notes": "Started about 19:30 local on 2026-12-23, home Wi-Fi, Do not disturb, phone untouched (operator report). Server /stats showed 12 at start, 16 at about 20:00."
+  },
+  "B_server": {
+   "minutes": 60,
+   "decisions": 1729,
+   "server_messages": 1762,
+   "allowed": 1729,
+   "pct_start": 75,
+   "pct_end": 71,
+   "charge_uah_start": 3406500,
+   "charge_uah_end": 3222000,
+   "charge_used_uah": 184500,
+   "decision_interval_s": 2,
+   "screen_off": true,
+   "operator_notes": "Run on 2026-12-24 about 16:45-17:45 local, same office Wi-Fi as run A (A was on 2026-12-23 about 19:30), laptop address changed from 192.168.1.20 to 192.168.1.49, phone untouched (operator report). /stats showed 200 messages at about 7 min."
+  }
  }
 }

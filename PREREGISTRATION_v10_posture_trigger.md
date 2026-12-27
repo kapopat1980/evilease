@@ -1,0 +1,13 @@
+# Pre-registration v10: event-triggered posture scan (written 2026-12-24, before any run)
+
+Question. The weakest scenario of EviLease is the compromised application (detection about 0.3 to 0.55 in earlier studies), because posture is scanned only every 15 minutes while online and a single low reading is outvoted by earlier positive evidence. Does an event-triggered posture scan close the gap to the tuned baselines?
+
+World change (simulator, World.trigger_p, trigger_delay). In the compromised-app scenario, with probability p = 0.8 the installation of the malicious app fires one extra posture scan 0.5 min after the takeover, if the device is online then. The scan returns a posture reading drawn from the same compromised-app distribution as scheduled scans. EVERY policy receives this reading as an ordinary posture reading, so the world change favours no policy. The trigger uses its own random generator, so the rest of each world is identical to the p = 0 world with the same seed. Assumption stated: a real device would need an install-time hook and a posture scanner that finishes in 30 s; p = 0.8 and 0.5 min are assumed values.
+
+EviLease change (the only algorithmic change). Config.trig_mass: the evidence mass of a triggered reading (1 = same as a scheduled reading). Triggered readings are recognised by the simulator and passed to observe_trigger; policies without that method treat the reading as an ordinary one. Candidate trig_mass values: 1, 2, 4, 8, fixed now. Selection: for each EviLease version, the value with the highest F1 on development seeds 26000-26009 in the p = 0.8 world (offset calibrated to 5% FPR on calibration seeds 2000-2009; legitimate sessions are unaffected by the trigger, so the offset is the same for all trig_mass values); ties go to the smaller value. Baselines get no special handling.
+
+Methods. EviLease v1 default; EviLease-3 (tuned parameters of the v7 synthetic study); B2, B3 and B6 with the tuned parameters of the v7 synthetic study. Parameters are NOT re-tuned for the new world (stated limitation: baselines were tuned on a world without triggers). Each method is calibrated to 5% FPR.
+
+Evaluation. 30 new seeds 27000-27029, worlds p = 0 (control) and p = 0.8. Metrics: DR, F1, DR in the compromised-app scenario (DR_app), messages, friction, exposure. Paired Wilcoxon, Holm-corrected over the family of comparisons for each metric.
+
+Predictions, written before the run. (1) All methods gain in DR_app at p = 0.8. (2) EviLease with a larger trig_mass gains more than the baselines in DR_app. (3) We do NOT predict that EviLease passes the strongest baseline in F1; the earlier gap was 3 to 8 points and the trigger changes only one scenario. Any outcome is reported, including no change.

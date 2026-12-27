@@ -96,3 +96,9 @@ Flags in the final list: P05, P13 (Scopus, conference edition) and P09 (early ac
 
 ## Final (15 Dec 2026): 50 references, no [VERIFY] flags
 At the author's request P05 and P13 (conference papers whose Scopus coverage could not be confirmed) were removed again; B4 is described as the author's own subjective-logic design. P09 is cited as an early-access TMC article (no volume/issue yet), journal confirmed on Scimago, free arXiv preprint named; its flag was dropped because nothing about it is unconfirmed.
+
+## Added 2026-12-24: closest prior work, Scopus indexing NOT confirmed
+These three 2026 papers are cited as closest prior work although the Scopus-only rule could not be met. They were read through a retrieval tool (not as printed pages), so check every statement against the originals before submission.
+- Kostiuk Y, Skladannyi P, Hnatchenko D (2026), Problems in Programming (1):66-81, DOI 10.15407/pp2026.01.066. Journal page and full text read; Ukrainian with English abstract; page range from the PDF header (a harvester record shows a different range). Scopus: journal not found on Scimago.
+- Skladannyi P, Kostiuk Y, Rzaieva S (2026), Mathematical Machines and Systems (1):29-46, DOI 10.34121/1028-9763-2026-1-29-46. Full text read from a repository copy (CC BY); Ukrainian with English abstract; the English title is our translation. Scopus: journal not found on Scimago.
+- Khashan OA, Mouti S, Khafajah NM, Mohamed N, Alomoush W (2026), AHFE Human Factors in Industrial and Systems Engineering 219:154-164, DOI 10.54941/ahfe1007786. Open-access full text read (CC BY-NC-ND 4.0). Scopus: proceedings volume unconfirmed.

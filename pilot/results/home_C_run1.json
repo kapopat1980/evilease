@@ -1,0 +1,28 @@
+{
+ "battery_C_lease_light_screenoff": {
+  "minutes": 60,
+  "decisions": 1788,
+  "server_messages": 22,
+  "allowed": 1788,
+  "pct_start": 78,
+  "pct_end": 77,
+  "charge_uah_start": 3528000,
+  "charge_uah_end": 3496500,
+  "charge_used_uah": 31500,
+  "decision_interval_s": 2,
+  "screen_off": true,
+  "wall_start": "08:30:01",
+  "pop_signatures": 537
+ },
+ "device": {
+  "model": "SM-A528B",
+  "manufacturer": "samsung",
+  "android": "14",
+  "sdk": 34,
+  "security_patch": "2025-09-01",
+  "strongbox_feature": false,
+  "key_inside_secure_hardware": true,
+  "key_security_level": 1
+ },
+ "operator_notes": "home Wi-Fi 192.168.0.x, 2026-12-25, mobile data off (reported at 09:32), Do not disturb, phone untouched (operator report)"
+}
